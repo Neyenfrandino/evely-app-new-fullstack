@@ -7,7 +7,6 @@ env_path = Path('.') / '.env'
 load_dotenv(dotenv_path=env_path)
 
 # Con este print se imprime la configuración de las variables de entorno para depuraciones y verificación
-# print(os.getenv('POSTGRES_USER'), os.getenv('POSTGRES_PASSWORD'), os.getenv('POSTGRES_DB'), os.getenv('POSTGRES_SERVER'), os.getenv('POSTGRES_PORT'))
 
 class Settings:
     PROJECTS_NAME : str = "evely-app"
@@ -17,7 +16,6 @@ class Settings:
     POSTGRES_DB = os.getenv('POSTGRES_DB')
     POSTGRES_SERVER = os.getenv('POSTGRES_SERVER')
     POSTGRES_PORT = os.getenv('POSTGRES_PORT')
-
-    DATA_BASE_URL = f"postgresql://{POSTGRES_USER}:{POSTGRES_PASSWORD}@{POSTGRES_SERVER}:{POSTGRES_PORT}/{POSTGRES_DB}"
+    DATA_BASE_URL = os.environ["DATABASE_URL"]
 
 settings = Settings()
